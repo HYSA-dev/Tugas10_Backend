@@ -1,70 +1,75 @@
 from flask import Blueprint, request
+from marshmallow import ValidationError
 from app.services.owner_service import OwnerService
-from app.utils.response_helper import success_response, fail_response, error_response
+from app.schemas.farm_schemas import OwnerSchema
+from app.utils.response_helper import success_response, fail_response, parse_json_body
 
 owner_bp = Blueprint("owners", __name__, url_prefix="/api/v1/farm")
+owner_schema = OwnerSchema()
+owner_update_schema = OwnerSchema(partial=True)
+
 
 @owner_bp.route("/owners", methods=["GET"])
 def get_owners():
-    try:
-        page = request.args.get('page', 1, type=int)
-        per_page = request.args.get('per_page', 5, type=int)
-        search = request.args.get('search', '', type=str)
-        
-        result = OwnerService.get_paginated_owners(page, per_page, search)
-        
-        return success_response(
-            data={
-                "items": result["items"],
-                "pagination": result["pagination"]
-            }, 
-            message="Berhasil mengambil data pemilik", 
-            code=200
-        )
-    except Exception as e:
-        return error_response(message=str(e), code=500)
+    page = request.args.get('page', 1, type=int)
+    per_page = request.args.get('per_page', 5, type=int)
+    search = request.args.get('search', '', type=str)
+
+    result = OwnerService.get_paginated_owners(page, per_page, search)
+    return success_response(
+        data={"items": result["items"], "pagination": result["pagination"]},
+        message="Berhasil mengambil data pemilik",
+        code=200
+    )
+
 
 @owner_bp.route("/owners", methods=["POST"])
 def create_owner():
-    try:
-        data = request.get_json() if request.is_json else None
-        
-        # Panggil service yang mengembalikan tuple (result, status_code)
-        result, status_code = OwnerService.create_owner(data)
-        
-        if status_code == 400:
-            return fail_response(errors=result["errors"], code=400)
-            
-        return success_response(data={"id": result.id, "name": result.name}, message="Data pemilik berhasil ditambahkan", code=201)
-    except Exception as e:
-        return error_response(message=str(e), code=500)
+    raw_data, err_resp = parse_json_body()
+    if err_resp:
+        return err_resp
 
-@owner_bp.route("/owners/<int:id>", methods=["DELETE"])
-def delete_owner(id):
     try:
-        owner = OwnerService.delete_owner(id)
-        if not owner:
-            return fail_response(errors={"message": "Data pemilik tidak ditemukan"}, code=404)
-        return success_response(message="Data pemilik berhasil dihapus", code=200)
-    except Exception as e:
-        return error_response(message=str(e), code=500)
+        validated_data = owner_schema.load(raw_data)
+    except ValidationError as err:
+        return fail_response(errors=err.messages, message="Validasi data pemilik gagal", code=422)
+
+    result, _ = OwnerService.create_owner(validated_data)
+    return success_response(
+        data={"id": result.id, "name": result.name, "contact": result.contact},
+        message="Data pemilik berhasil ditambahkan",
+        code=201
+    )
+
 
 @owner_bp.route("/owners/<int:owner_id>", methods=["PUT"])
 def update_owner(owner_id):
+    raw_data, err_resp = parse_json_body()
+    if err_resp:
+        return err_resp
+
+    if not raw_data:
+        return fail_response(errors={"body": "Minimal satu field harus diisi untuk pembaruan"}, code=422)
+
     try:
-        data = request.get_json() if request.is_json else None
-        result, status_code = OwnerService.update_owner(owner_id, data)
-        
-        if status_code == 404:
-            return fail_response(message="Data pemilik tidak ditemukan", code=404)
-            
-        if status_code == 400:
-            return fail_response(errors=result["errors"], code=400)
-            
-        return success_response(
-            data={"id": result.id, "name": result.name, "contact": result.contact},
-            message="Data pemilik berhasil diperbarui",
-            code=200
-        )
-    except Exception as e:
-        return error_response(message=str(e), code=500)
+        validated_data = owner_update_schema.load(raw_data)
+    except ValidationError as err:
+        return fail_response(errors=err.messages, message="Validasi pembaruan pemilik gagal", code=422)
+
+    result, status_code = OwnerService.update_owner(owner_id, validated_data)
+    if status_code == 404:
+        return fail_response(errors={"owner_id": "Data pemilik tidak ditemukan"}, code=404)
+
+    return success_response(
+        data={"id": result.id, "name": result.name, "contact": result.contact},
+        message="Data pemilik berhasil diperbarui",
+        code=200
+    )
+
+
+@owner_bp.route("/owners/<int:id>", methods=["DELETE"])
+def delete_owner(id):
+    owner = OwnerService.delete_owner(id)
+    if not owner:
+        return fail_response(errors={"message": "Data pemilik tidak ditemukan"}, code=404)
+    return success_response(message="Data pemilik berhasil dihapus", code=200)

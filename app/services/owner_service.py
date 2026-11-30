@@ -60,7 +60,7 @@ class OwnerService:
             return {"errors": errors}, 400
 
         # Update data pemilik
-        owner.name = data.get("name")
+        if "name" in data: owner.name = data["name"]
         owner.contact = data.get("contact", owner.contact)
         
         OwnerRepository.update(owner)

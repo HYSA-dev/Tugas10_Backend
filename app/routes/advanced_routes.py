@@ -1,72 +1,51 @@
-from flask import Blueprint, request
+from flask import Blueprint
+from marshmallow import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from pymongo.errors import PyMongoError
 from app import db
 from app.models.owner import Owner
 from app.models.land import Land
 from app.routes.mongo_log_routes import log_collection
-from app.utils.response_helper import success_response, fail_response, error_response
+from app.schemas.farm_schemas import OwnerWithLandSchema
+from app.utils.response_helper import success_response, fail_response, error_response, parse_json_body
 import datetime
 
 advanced_bp = Blueprint('advanced_api', __name__, url_prefix='/api/v1/farm/advanced')
+owner_with_land_schema = OwnerWithLandSchema()
 
 
 def record_audit_log(action, status, metadata):
-    """Helper untuk mencatat audit trail transaksi MySQL ke MongoDB (Polyglot Persistence)"""
     try:
         log_collection.insert_one({
             "actor": "SYSTEM_TRANSACTION",
             "action": action,
-            "metadata": {
-                "transaction_status": status,
-                **metadata
-            },
+            "metadata": {"transaction_status": status, **metadata},
             "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
         })
     except PyMongoError:
-        # Jangan sampai kegagalan pencatatan log menggagalkan respons utama
         pass
 
 
 @advanced_bp.route('/owner-with-land', methods=['POST'])
 def create_owner_with_land_transaction():
-    data = request.get_json() if request.is_json else None
-
-    # Validasi input dasar
-    errors = {}
-    if not data or not data.get("owner_name"):
-        errors["owner_name"] = "Nama pemilik wajib diisi"
-    if not data or not data.get("land_name"):
-        errors["land_name"] = "Nama lahan wajib diisi"
-    if not data or data.get("area") is None:
-        errors["area"] = "Luas lahan (area) wajib diisi"
-
-    if errors:
-        return fail_response(errors=errors, code=400)
+    raw_data, err_resp = parse_json_body()
+    if err_resp:
+        return err_resp
 
     try:
-        # 1. Buat objek Owner baru
-        new_owner = Owner(
-            name=data.get("owner_name"),
-            contact=data.get("contact", "-")
-        )
-        db.session.add(new_owner)
+        data = owner_with_land_schema.load(raw_data)
+    except ValidationError as err:
+        return fail_response(errors=err.messages, message="Validasi transaksi owner & land gagal", code=422)
 
-        # 2. Flush untuk mendapatkan new_owner.id secara otomatis sebelum commit akhir
+    try:
+        new_owner = Owner(name=data["owner_name"], contact=data["contact"])
+        db.session.add(new_owner)
         db.session.flush()
 
-        # 3. Buat objek Land dengan menyertakan owner_id yang baru saja di-flush
-        new_land = Land(
-            name=data.get("land_name"),
-            area=float(data["area"]),
-            owner_id=new_owner.id
-        )
+        new_land = Land(name=data["land_name"], area=data["area"], owner_id=new_owner.id)
         db.session.add(new_land)
-
-        # 4. Commit permanen jika kedua proses sukses
         db.session.commit()
 
-        # 5. Catat Audit Trail COMMIT ke MongoDB
         record_audit_log(
             action="TRANSACTION_OWNER_WITH_LAND",
             status="COMMITTED",
@@ -87,19 +66,18 @@ def create_owner_with_land_transaction():
             message="Transaksi berhasil: Pemilik dan Lahan baru berhasil disimpan",
             code=201
         )
-
-    except (SQLAlchemyError, ValueError, TypeError) as e:
-        # Batalkan seluruh perubahan jika terjadi galat / error tipe data
+    except SQLAlchemyError as e:
         db.session.rollback()
-
-        # Catat Audit Trail ROLLBACK ke MongoDB
         record_audit_log(
             action="TRANSACTION_OWNER_WITH_LAND",
             status="ROLLBACK",
-            metadata={
-                "reason": str(e),
-                "attempted_payload": data
-            }
+            metadata={"reason": str(e), "attempted_payload": data}
         )
-
         return error_response(message=f"Transaksi dibatalkan (Rollback): {str(e)}", code=500)
+
+
+@advanced_bp.route('/simulate-error-500', methods=['GET'])
+def simulate_internal_server_error():
+    """Endpoint khusus pengujian Global Error Handler 500, app_error.log, & MongoDB system_error_logs"""
+    _ = 100 / 0
+    return success_response(message="Tidak akan pernah tercapai")

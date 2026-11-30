@@ -1,247 +1,113 @@
-#  Farm Management System - Backend API (Polyglot Persistence: MySQL + MongoDB)
+# Farm Management System RESTful API (Polyglot Persistence + Marshmallow Validation & Global Error Handling)
 
-Sistem Manajemen Data Lahan dan Tanaman Pertanian (*Farm Management System*) berbasis RESTful API. Proyek backend ini merupakan lanjutan dari proyek UTS dengan mengimplementasikan arsitektur **Polyglot Persistence**—memadukan **MySQL (SQLAlchemy)** untuk data master relasional dan transaksi atomik (ACID Compliance), serta **MongoDB (PyMongo)** untuk pencatatan log aktivitas lapangan (*Embedded Document*) dan *Audit Trail* transaksi lintas basis data.
-
----
-
-##  Teknologi & Stack
-* **Language**: Python 3.x
-* **Framework**: Flask (Application Factory Pattern & Blueprints)
-* **Relational Database (RDBMS)**: MySQL via SQLAlchemy (`PyMySQL` driver) — `db_uts_backend`
-* **NoSQL Document Store**: MongoDB via `PyMongo` & `bson` — `db_backend_logs`
-* **Architecture**: Layered Architecture (`Model -> Repository -> Service -> Route`) + Modular Blueprints
-* **API Standard**: JSON Response Envelope (`success`, `fail`, `error`) & UTC-Aware ISO-8601 Timestamps
+**Tugas Terstruktur 6 — Pertemuan 10 (Pemrograman Backend)**  
+**Nama:** Galing Surya Nuralif Alamsya  
+**NIM:** 1125102206  
+**Program Studi:** Teknik Informatika — STIKOM PGRI Banyuwangi  
 
 ---
 
-##  Struktur Direktori Proyek
+## Deskripsi Proyek
+Sistem backend manajemen pertanian (*Farm Management System*) berbasis **Python Flask** dengan arsitektur *Polyglot Persistence* (**MySQL** via SQLAlchemy untuk data transaksional `owners`, `lands`, `crops`, serta **MongoDB** via PyMongo untuk audit log aktivitas dan pencatatan galat sistem).
 
+Pada pengembangan **Tugas Terstruktur 6 (Pertemuan 10)**, proyek ini ditingkatkan dengan:
+1. **Validasi Skema Deklaratif (`Marshmallow`):** Seluruh input payload (`POST` dan `PUT`) divalidasi menggunakan skema terpusat (`OwnerSchema`, `LandSchema`, `CropSchema`, `FarmLogSchema`, `OwnerWithLandSchema`) lengkap dengan validasi tipe data ketat (`strict=True`), batas panjang/rentang nilai, aturan bisnis kustom (`@validates`), dan nilai default otomatis.
+2. **Global Error Handling Terpusat (`error_handlers.py`):** Menangani galat HTTP (`400`, `404`, `405`, `422`) maupun eksepsi internal tak terduga (`500 Internal Server Error`) dengan format respons JSON standar tanpa membocorkan *stack trace* sensitif ke klien.
+3. **File Logging & Auto-Logging 500 ke MongoDB:** Setiap eksepsi `500` otomatis direkam lengkap beserta *traceback* ke file `logs/app_error.log` dan disimpan ke koleksi `system_error_logs` pada database MongoDB `db_backend_logs`.
+
+---
+
+## Struktur Direktori Proyek
 ```text
-praktikum 9/
+Tugas10/
 ├── app/
-│   ├── models/
-│   │   ├── owner.py                # ORM Model MySQL - Owner
-│   │   ├── land.py                 # ORM Model MySQL - Land (Relasi 1:N ke Owner)
-│   │   └── crop.py                 # ORM Model MySQL - Crop (Relasi 1:N ke Land)
-│   ├── repositories/
-│   │   ├── owner_repository.py     # Data Access Layer - Owner
-│   │   ├── land_repository.py      # Data Access Layer - Land
-│   │   └── crop_repository.py      # Data Access Layer - Crop
-│   ├── services/
-│   │   ├── owner_service.py        # Business Logic & Validation - Owner
-│   │   ├── land_service.py         # Business Logic & Validation - Land
-│   │   └── crop_service.py         # Business Logic & Validation - Crop
-│   ├── routes/
-│   │   ├── owner_routes.py         # Controller Endpoint CRUD Owner (MySQL)
-│   │   ├── land_routes.py          # Controller Endpoint CRUD Land (MySQL)
-│   │   ├── crop_routes.py          # Controller Endpoint CRUD Crop (MySQL)
-│   │   ├── advanced_routes.py      # Transaksi ACID MySQL + Auto Audit Trail MongoDB
-│   │   └── mongo_log_routes.py     # Controller CRUD Lengkap NoSQL MongoDB
+│   ├── models/                # Model SQLAlchemy (Owner, Land, Crop)
+│   ├── repositories/          # Akses query database MySQL
+│   ├── routes/                # Blueprint endpoint REST API (owners, lands, crops, logs, advanced)
+│   ├── schemas/
+│   │   └── farm_schemas.py    # Skema validasi Marshmallow & custom @validates
+│   ├── services/              # Logika bisnis & transaksi database
 │   ├── utils/
-│   │   └── response_helper.py      # JSON Response Envelope Formatter
-│   ├── __init__.py                 # Application Factory (`create_app`)
-│   └── config.py                   # Konfigurasi Terpusat MySQL & MongoDB
-├── screenshots/
-│   ├── 01_compass_farm_logs.png        # Bukti Koleksi Dokumen di MongoDB Compass
-│   ├── 02_postman_post_create.png      # Bukti POST Create Log
-│   ├── 03_postman_post_audit_trail.png # Bukti Audit Trail Otomatis
-│   ├── 04_postman_get_detail.png       # Bukti GET Detail ObjectId
-│   ├── 05_postman_get_invalid_id.png   # Bukti Validasi InvalidId (400)
-│   ├── 06_postman_put_update.png       # Bukti PUT Update ($set)
-│   └── 07_postman_delete.png           # Bukti DELETE Dokumen
-├── requirements.txt                # Daftar Dependensi Python (`flask`, `pymongo`, dll.)
-├── run.py                          # Application Entry Point
-└── README.md                       # Dokumentasi Proyek
+│   │   ├── error_handlers.py  # Global Error Handler (400, 404, 405, 422, 500 -> File & MongoDB)
+│   │   └── response_helper.py # Helper format JSON seragam & safe JSON parser
+│   ├── __init__.py            # Application Factory & registrasi blueprint/error handler
+│   └── config.py              # Konfigurasi koneksi MySQL & MongoDB
+├── logs/
+│   └── app_error.log          # Rekaman log aktivitas & traceback error 500
+├── screenshots/               # Dokumentasi hasil pengujian Postman & MongoDB
+├── .gitignore
+├── README.md
+├── requirements.txt
+└── run.py
 ```
 
 ---
 
-##  Fitur Utama
+## Panduan Instalasi & Menjalankan Server
 
-1. **Full CRUD Operations (3 Entitas Relasional MySQL)**:
-   * **Owners** (Pemilik Lahan)
-   * **Lands** (Lahan Pertanian, Relasi 1:N ke Owner)
-   * **Crops** (Tanaman Komoditas, Relasi 1:N ke Land)
-2. **Server-Side Pagination & Search**:
-   * Paginasi berbasis `page` & `per_page` serta pencarian *case-insensitive* menggunakan `.ilike()`.
-3. **Advanced Multi-Table Transaction (ACID) + Event-Driven Audit Trail**:
-   * Penambahan data Owner dan Land secara simultan pada MySQL (`db.session.flush()`, `commit()`, `rollback()`).
-   * Setiap transaksi berhasil (`COMMITTED`) maupun gagal (`ROLLBACK`) otomatis dicatat ke koleksi `farm_activity_logs` di MongoDB.
-4. **NoSQL Document Modeling & Full CRUD (`PyMongo`)**:
-   * Penyimpanan log aktivitas pertanian & observasi lapangan menggunakan **Embedded Document** (`metadata` dinamis / *schema-less*).
-   * Serialisasi aman BSON `ObjectId` ke `str` serta validasi format `InvalidId` (HTTP `400 Bad Request`).
-   * Pembaruan dokumen secara parsial dan atomik menggunakan operator `$set`.
-
----
-
-##  Daftar Endpoint API
-
-### 1. Owners — MySQL (`/api/v1/farm/owners`)
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/api/v1/farm/owners` | Ambil daftar pemilik (Pagination & Search `?search=...`) |
-| `POST` | `/api/v1/farm/owners` | Tambah data pemilik baru |
-| `PUT` | `/api/v1/farm/owners/<id>` | Perbarui data pemilik berdasarkan ID |
-| `DELETE` | `/api/v1/farm/owners/<id>` | Hapus data pemilik berdasarkan ID |
-
-### 2. Lands — MySQL (`/api/v1/farm/lands`)
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/api/v1/farm/lands` | Ambil seluruh daftar lahan (Pagination & Search) |
-| `POST` | `/api/v1/farm/lands` | Tambah data lahan baru (`owner_id` required) |
-| `PUT` | `/api/v1/farm/lands/<id>` | Perbarui data lahan berdasarkan ID |
-| `DELETE` | `/api/v1/farm/lands/<id>` | Hapus data lahan berdasarkan ID |
-
-### 3. Crops — MySQL (`/api/v1/farm/crops`)
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/api/v1/farm/crops` | Ambil seluruh data tanaman komoditas |
-| `POST` | `/api/v1/farm/crops` | Tambah data tanaman baru (`land_id` required) |
-| `PUT` | `/api/v1/farm/crops/<id>` | Perbarui data tanaman berdasarkan ID |
-| `DELETE` | `/api/v1/farm/crops/<id>` | Hapus data tanaman berdasarkan ID |
-
-### 4. Advanced Transaction & Audit Trail — MySQL + MongoDB (`/api/v1/farm/advanced`)
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/api/v1/farm/advanced/owner-with-land` | Buat Owner & Land sekaligus dalam 1 transaksi atomik + simpan log audit otomatis ke MongoDB |
-
-### 5. Farm Activity & Observation Logs — NoSQL MongoDB (`/api/v1/farm/logs`)
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/api/v1/farm/logs` | Ambil maksimal 20 dokumen log pertanian terbaru (urut waktu) |
-| `GET` | `/api/v1/farm/logs/<string:log_id>` | Ambil detail 1 dokumen log berdasarkan 24-hex `ObjectId` |
-| `POST` | `/api/v1/farm/logs` | Simpan dokumen log baru dengan *Embedded Document* `metadata` |
-| `PUT` | `/api/v1/farm/logs/<string:log_id>` | Perbarui sebagian atribut dokumen menggunakan operator `$set` |
-| `DELETE` | `/api/v1/farm/logs/<string:log_id>` | Hapus dokumen log berdasarkan `ObjectId` |
+1. **Clone repositori dan masuk ke direktori proyek:**
+   ```bash
+   git clone <URL_REPO_GITHUB_BARU_KAMU>
+   cd Tugas10
+   ```
+2. **Buat dan aktifkan Virtual Environment (`venv`):**
+   ```bash
+   python -m venv venv
+   source venv/Scripts/activate   # Windows Git Bash
+   ```
+3. **Instal seluruh dependensi dari `requirements.txt`:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. **Pastikan layanan MySQL (`db_pertanian`) dan MongoDB (`localhost:27017`) aktif, lalu jalankan server:**
+   ```bash
+   python run.py
+   ```
+   Server berjalan pada `http://127.0.0.1:5000`.
 
 ---
 
-##  Contoh Request & Response JSON (Modul MongoDB)
+## Daftar Endpoint Utama
 
-### 1. Create Log Observasi Lahan (`POST /api/v1/farm/logs`)
-**Request Body:**
-```json
-{
-  "actor": "Petugas Lapangan - Budi",
-  "action": "OBSERVASI_KONDISI_LAHAN",
-  "land_id": 1,
-  "crop_name": "Padi Ciherang",
-  "metadata": {
-    "soil_ph": 6.4,
-    "moisture_percent": 75,
-    "fertilizer": "Urea 50 kg",
-    "weather": "Cerah Berawan"
-  }
-}
-```
-
-**Response (`201 Created`):**
-```json
-{
-  "status": "success",
-  "message": "Log aktivitas pertanian berhasil disimpan ke MongoDB",
-  "data": {
-    "_id": "6b01b14c4a8a3b0e8afc124a",
-    "actor": "Petugas Lapangan - Budi",
-    "action": "OBSERVASI_KONDISI_LAHAN",
-    "land_id": 1,
-    "crop_name": "Padi Ciherang",
-    "metadata": {
-      "fertilizer": "Urea 50 kg",
-      "moisture_percent": 75,
-      "soil_ph": 6.4,
-      "weather": "Cerah Berawan"
-    },
-    "timestamp": "2026-11-21T14:57:16.567814+00:00"
-  }
-}
-```
-
-### 2. Read Detail Log & Validasi `InvalidId` (`GET /api/v1/farm/logs/<log_id>`)
-**Response ID Valid (`200 OK`):**
-```json
-{
-  "status": "success",
-  "message": "Detail dokumen log ditemukan",
-  "data": {
-    "_id": "6b01b14c4a8a3b0e8afc124a",
-    "actor": "Petugas Lapangan - Budi",
-    "action": "OBSERVASI_KONDISI_LAHAN",
-    "land_id": 1,
-    "crop_name": "Padi Ciherang",
-    "metadata": {
-      "fertilizer": "Urea 50 kg",
-      "moisture_percent": 75,
-      "soil_ph": 6.4,
-      "weather": "Cerah Berawan"
-    },
-    "timestamp": "2026-11-21T14:57:16.567814+00:00"
-  }
-}
-```
-
-**Response ID Tidak Valid (`400 Bad Request`):**
-```json
-{
-  "status": "fail",
-  "errors": {
-    "log_id": "Format ObjectId tidak valid (harus 24 karakter heksadesimal)"
-  }
-}
-```
-
-### 3. Update Parsial Menggunakan `$set` (`PUT /api/v1/farm/logs/<log_id>`)
-**Request Body:**
-```json
-{
-  "action": "OBSERVASI_KONDISI_LAHAN_TERVERIFIKASI",
-  "metadata": {
-    "soil_ph": 6.6,
-    "verified_by": "Koordinator Agronomi"
-  }
-}
-```
-
-**Response (`200 OK`):**
-```json
-{
-  "status": "success",
-  "message": "Dokumen log pertanian berhasil diperbarui"
-}
-```
-
-### 4. Delete Dokumen (`DELETE /api/v1/farm/logs/<log_id>`)
-**Response (`200 OK`):**
-```json
-{
-  "status": "success",
-  "message": "Dokumen log pertanian berhasil dihapus"
-}
-```
+| Modul | Method | Endpoint | Deskripsi |
+| :--- | :--- | :--- | :--- |
+| **Owners (MySQL)** | `GET`, `POST` | `/api/v1/farm/owners` | Daftar & tambah pemilik lahan (validasi nama & format nomor HP Indonesia) |
+| **Owners (MySQL)** | `PUT`, `DELETE` | `/api/v1/farm/owners/<id>` | Perbarui (partial) & hapus data pemilik |
+| **Lands (MySQL)** | `GET`, `POST` | `/api/v1/farm/lands` | Daftar & tambah data lahan (validasi luas > 0 & `owner_id` integer) |
+| **Lands (MySQL)** | `PUT`, `DELETE` | `/api/v1/farm/lands/<id>` | Perbarui & hapus data lahan |
+| **Crops (MySQL)** | `GET`, `POST` | `/api/v1/farm/crops` | Daftar & tambah komoditas tanaman |
+| **Activity Logs (MongoDB)** | `GET`, `POST` | `/api/v1/farm/logs` | Riwayat & tambah log aktivitas pertanian (`action` huruf kapital & underscore) |
+| **Transaksi & Simulasi** | `POST` | `/api/v1/farm/advanced/owner-with-land` | Transaksi atomik pembuatan Owner + Land sekaligus |
+| **Transaksi & Simulasi** | `GET` | `/api/v1/farm/advanced/simulate-error-500` | Simulasi eksepsi internal `500` untuk pengujian *error logging* |
 
 ---
 
-## 📸 Bukti Pengujian (MongoDB Compass & Postman)
+## Dokumentasi Pengujian (Positive & Negative Testing)
 
-### 1. Koleksi Dokumen pada MongoDB Compass (`db_backend_logs.farm_activity_logs`)
-![MongoDB Compass Evidence](screenshots/01_compass_farm_logs.png)
+### 1. Kasus Positif — Input Log Valid (`201 Created`)
+Mengirim payload JSON yang memenuhi seluruh aturan skema `FarmLogSchema` ke `POST /api/v1/farm/logs`.
+![Positive Valid Log](screenshots/01_positive_valid_log.png)
 
-### 2. Pengujian Endpoint CRUD & Validasi pada Postman
+### 2. Kasus Negatif 1 — Tipe Data Tidak Sesuai (`422 Unprocessable Entity`)
+Mengirim string `"bukan-angka"` pada field `area` dan `"abc"` pada `owner_id` ke `POST /api/v1/farm/lands`. Skema menolak sebelum menyentuh database.
+![Negative Wrong Datatype](screenshots/02_negative_wrong_datatype_422.png)
 
-* **Create Log & Embedded Document (`POST /api/v1/farm/logs` — `201 Created`)**
-  ![POST Create Log](screenshots/02_postman_post_create.png)
+### 3. Kasus Negatif 2 — Field Wajib Kosong & Custom Validator Gagal (`422 Unprocessable Entity`)
+Mengirim payload tanpa field wajib `name` serta nomor kontak tidak valid (`"12345"`) ke `POST /api/v1/farm/owners`.
+![Negative Missing & Custom Validator](screenshots/03_negative_missing_custom_422.png)
 
-* **Sinergi Polyglot Persistence: Audit Trail Otomatis Transaksi (`GET /api/v1/farm/logs` — `200 OK`)**
-  ![GET Audit Trail](screenshots/03_postman_post_audit_trail.png)
+### 4. Kasus Negatif 3 — Validasi Skema MongoDB & Format `action` (`422 Unprocessable Entity`)
+Mengirim `action` berhuruf kecil dengan spasi dan `metadata` bukan objek JSON ke `POST /api/v1/farm/logs`.
+![Negative Mongo Validation](screenshots/04_negative_mongo_validation_422.png)
 
-* **Read Detail Log berdasarkan ObjectId (`GET /api/v1/farm/logs/<log_id>` — `200 OK`)**
-  ![GET Detail Log](screenshots/04_postman_get_detail.png)
+### 5. Kasus Negatif 4 — Sintaksis JSON Rusak (`400 Bad Request`)
+Mengirim JSON terpotong tanpa kurung tutup (`{"name": "Pak Budi",`) sehingga ditangani oleh `parse_json_body()`.
+![Negative Malformed JSON](screenshots/05_negative_malformed_json_400.png)
 
-* **Validasi Eksepsi `InvalidId` (`GET /api/v1/farm/logs/<invalid_id>` — `400 Bad Request`)**
-  ![GET InvalidId](screenshots/05_postman_get_invalid_id.png)
+### 6. Kasus Negatif 5 — Global Error Handler `404` & `405`
+Mengakses URI yang tidak terdaftar (`404 Not Found`) serta metode HTTP yang tidak diizinkan (`405 Method Not Allowed`) dengan respons JSON seragam.
+![Negative 404 and 405](screenshots/06_negative_404_405.png)
 
-* **Update Parsial Menggunakan Operator `$set` (`PUT /api/v1/farm/logs/<log_id>` — `200 OK`)**
-  ![PUT Update Log](screenshots/06_postman_put_update.png)
-
-* **Delete Dokumen berdasarkan ObjectId (`DELETE /api/v1/farm/logs/<log_id>` — `200 OK`)**
-  ![DELETE Log](screenshots/07_postman_delete.png)
+### 7. Simulasi Error `500` & Auto-Logging ke MongoDB (`system_error_logs`)
+Mengakses `GET /api/v1/farm/advanced/simulate-error-500`. Klien menerima pesan aman `500 Internal Server Error` tanpa *stack trace*, sementara traceback lengkap tercatat di `logs/app_error.log` dan koleksi `system_error_logs` pada MongoDB.
+![MongoDB System Error Logs](screenshots/07_mongodb_system_error_logs.png)

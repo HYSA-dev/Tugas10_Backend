@@ -1,0 +1,409 @@
+2026-11-24 14:43:16,386 [INFO] werkzeug: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-24 14:43:16,388 [INFO] werkzeug: Press CTRL+C to quit
+2026-11-24 14:43:16,393 [INFO] werkzeug:  * Restarting with stat
+2026-11-24 14:43:17,685 [WARNING] werkzeug:  * Debugger is active!
+2026-11-24 14:43:17,691 [INFO] werkzeug:  * Debugger PIN: 439-144-502
+2026-11-24 14:47:01,217 [INFO] werkzeug: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-24 14:47:01,218 [INFO] werkzeug: Press CTRL+C to quit
+2026-11-24 14:47:01,222 [INFO] werkzeug:  * Restarting with stat
+2026-11-24 14:47:03,170 [WARNING] werkzeug:  * Debugger is active!
+2026-11-24 14:47:03,173 [INFO] werkzeug:  * Debugger PIN: 439-144-502
+2026-11-24 14:49:53,358 [INFO] werkzeug: 127.0.0.1 - - [24/Nov/2026 14:49:53] "POST /api/v1/auth-val/register HTTP/1.1" 201 -
+2026-11-24 14:51:01,705 [INFO] werkzeug: 127.0.0.1 - - [24/Nov/2026 14:51:01] "POST /api/v1/auth-val/register HTTP/1.1" 422 -
+2026-11-24 14:54:12,019 [INFO] werkzeug: 127.0.0.1 - - [24/Nov/2026 14:54:12] "POST /api/v1/auth-val/register HTTP/1.1" 422 -
+2026-11-24 14:57:26,914 [INFO] werkzeug: 127.0.0.1 - - [24/Nov/2026 14:57:26] "POST /api/v1/auth-val/register HTTP/1.1" 400 -
+2026-11-24 14:58:25,057 [INFO] werkzeug: 127.0.0.1 - - [24/Nov/2026 14:58:25] "GET /api/v1/auth-val/register HTTP/1.1" 405 -
+2026-11-24 15:01:05,704 [INFO] werkzeug: 127.0.0.1 - - [24/Nov/2026 15:01:05] "GET /api/v1 HTTP/1.1" 404 -
+2026-11-24 15:01:35,719 [INFO] werkzeug: 127.0.0.1 - - [24/Nov/2026 15:01:35] "DELETE /api/v1/auth-val/register HTTP/1.1" 405 -
+2026-11-24 15:02:22,390 [INFO] werkzeug: 127.0.0.1 - - [24/Nov/2026 15:02:22] "DELETE /api/v1/auth-val/trigger-500-demo HTTP/1.1" 405 -
+2026-11-24 15:02:32,753 [ERROR] backend_error_logger: Unhandled Server Error pada GET /api/v1/auth-val/trigger-500-demo: division by zero
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg 1\uts_backend_1125102206\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\Tugas\backend\mg 1\uts_backend_1125102206\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg 1\praktikum 10\app\routes\validation_routes.py", line 40, in trigger_server_error_demo
+    hasil = 100 / 0
+            ~~~~^~~
+ZeroDivisionError: division by zero
+2026-11-24 15:02:32,835 [INFO] werkzeug: 127.0.0.1 - - [24/Nov/2026 15:02:32] "GET /api/v1/auth-val/trigger-500-demo HTTP/1.1" 500 -
+2026-11-29 16:14:19,962 [INFO] werkzeug: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-29 16:14:19,963 [INFO] werkzeug: Press CTRL+C to quit
+2026-11-29 16:14:19,965 [INFO] werkzeug:  * Restarting with stat
+2026-11-29 16:14:21,334 [WARNING] werkzeug:  * Debugger is active!
+2026-11-29 16:14:21,338 [INFO] werkzeug:  * Debugger PIN: 277-506-701
+2026-11-29 16:14:43,247 [INFO] werkzeug: 127.0.0.1 - - [29/Nov/2026 16:14:43] "GET /api/v1/advanced/products?page=1&per_page=6&search= HTTP/1.1" 404 -
+2026-11-29 16:14:51,643 [INFO] werkzeug: 127.0.0.1 - - [29/Nov/2026 16:14:51] "GET /api/v1/advanced/products?page=1&per_page=6&search= HTTP/1.1" 404 -
+2026-11-29 16:14:53,196 [INFO] werkzeug: 127.0.0.1 - - [29/Nov/2026 16:14:53] "GET /api/v1/advanced/products?page=1&per_page=6&search= HTTP/1.1" 404 -
+2026-11-30 10:08:40,784 [INFO] werkzeug: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-30 10:08:40,785 [INFO] werkzeug: Press CTRL+C to quit
+2026-11-30 10:08:40,788 [INFO] werkzeug:  * Restarting with stat
+2026-11-30 10:08:42,121 [WARNING] werkzeug:  * Debugger is active!
+2026-11-30 10:08:42,127 [INFO] werkzeug:  * Debugger PIN: 792-063-867
+2026-11-30 10:18:14,144 [INFO] werkzeug:  * Detected change in 'D:\\Tugas\\backend\\mg\\Tugas10\\app\\routes\\mongo_log_routes.py', reloading
+2026-11-30 10:18:14,950 [INFO] werkzeug:  * Restarting with stat
+2026-11-30 10:18:16,822 [WARNING] werkzeug:  * Debugger is active!
+2026-11-30 10:18:16,831 [INFO] werkzeug:  * Debugger PIN: 792-063-867
+2026-11-30 10:45:15,280 [ERROR] backend_error_logger: Unhandled Server Error pada POST /api/v1/farm/logs: localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: <TopologyDescription id: 6b0ceaf84bd4c01e1a957a14, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\mongo_log_routes.py", line 74, in create_log
+    result = log_collection.insert_one(log_document)
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\collection.py", line 878, in insert_one
+    self._insert_one(
+    ~~~~~~~~~~~~~~~~^
+        document,
+        ^^^^^^^^^
+    ...<5 lines>...
+        comment=comment,
+        ^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\collection.py", line 818, in _insert_one
+    self._database.client._retryable_write(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        acknowledged, _insert_command, session, operation=_Op.INSERT
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2162, in _retryable_write
+    return self._retry_with_session(retryable, func, s, bulk, operation, operation_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2033, in _retry_with_session
+    return self._retry_internal(
+           ~~~~~~~~~~~~~~~~~~~~^
+        func=func,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        operation_id=operation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\_csot.py", line 133, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2086, in _retry_internal
+    ).run()
+      ~~~^^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2890, in run
+    res = self._read() if self._is_read else self._write()
+                                             ~~~~~~~~~~~^^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3046, in _write
+    self._server = self._get_server()
+                   ~~~~~~~~~~~~~~~~^^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3031, in _get_server
+    return self._client._select_server(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._server_selector,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        operation_id=self._operation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 1926, in _select_server
+    server = topology.select_server(
+        server_selector,
+    ...<2 lines>...
+        operation_id=operation_id,
+    )
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 304, in select_server
+    server = self._select_server(
+        selector,
+    ...<4 lines>...
+        operation_id=operation_id,
+    )
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 278, in _select_server
+    servers = self.select_servers(
+        selector,
+    ...<4 lines>...
+        deprioritized_servers,
+    )
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 196, in select_servers
+    server_descriptions = self._select_servers_loop(
+        selector,
+    ...<4 lines>...
+        deprioritized_servers=deprioritized_servers,
+    )
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 244, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+        f"{self._error_message(selector)}, Timeout: {timeout}s, Topology Description: {self.description!r}"
+    )
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: <TopologyDescription id: 6b0ceaf84bd4c01e1a957a14, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2026-11-30 10:45:17,604 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 10:45:17] "POST /api/v1/farm/logs HTTP/1.1" 500 -
+2026-11-30 10:46:08,879 [INFO] werkzeug: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-30 10:46:08,879 [INFO] werkzeug: Press CTRL+C to quit
+2026-11-30 10:46:08,882 [INFO] werkzeug:  * Restarting with stat
+2026-11-30 10:46:10,129 [WARNING] werkzeug:  * Debugger is active!
+2026-11-30 10:46:10,134 [INFO] werkzeug:  * Debugger PIN: 792-063-867
+2026-11-30 10:46:28,628 [ERROR] backend_error_logger: Unhandled Server Error pada POST /api/v1/farm/logs: localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: <TopologyDescription id: 6b0cf1812bdf73e1abd77a6a, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\mongo_log_routes.py", line 74, in create_log
+    result = log_collection.insert_one(log_document)
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\collection.py", line 878, in insert_one
+    self._insert_one(
+    ~~~~~~~~~~~~~~~~^
+        document,
+        ^^^^^^^^^
+    ...<5 lines>...
+        comment=comment,
+        ^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\collection.py", line 818, in _insert_one
+    self._database.client._retryable_write(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        acknowledged, _insert_command, session, operation=_Op.INSERT
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2162, in _retryable_write
+    return self._retry_with_session(retryable, func, s, bulk, operation, operation_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2033, in _retry_with_session
+    return self._retry_internal(
+           ~~~~~~~~~~~~~~~~~~~~^
+        func=func,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        operation_id=operation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\_csot.py", line 133, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2086, in _retry_internal
+    ).run()
+      ~~~^^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2890, in run
+    res = self._read() if self._is_read else self._write()
+                                             ~~~~~~~~~~~^^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3046, in _write
+    self._server = self._get_server()
+                   ~~~~~~~~~~~~~~~~^^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3031, in _get_server
+    return self._client._select_server(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._server_selector,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        operation_id=self._operation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 1926, in _select_server
+    server = topology.select_server(
+        server_selector,
+    ...<2 lines>...
+        operation_id=operation_id,
+    )
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 304, in select_server
+    server = self._select_server(
+        selector,
+    ...<4 lines>...
+        operation_id=operation_id,
+    )
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 278, in _select_server
+    servers = self.select_servers(
+        selector,
+    ...<4 lines>...
+        deprioritized_servers,
+    )
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 196, in select_servers
+    server_descriptions = self._select_servers_loop(
+        selector,
+    ...<4 lines>...
+        deprioritized_servers=deprioritized_servers,
+    )
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 244, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+        f"{self._error_message(selector)}, Timeout: {timeout}s, Topology Description: {self.description!r}"
+    )
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: <TopologyDescription id: 6b0cf1812bdf73e1abd77a6a, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2026-11-30 10:46:30,701 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 10:46:30] "POST /api/v1/farm/logs HTTP/1.1" 500 -
+2026-11-30 10:49:13,290 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 10:49:13] "POST /api/v1/farm/logs HTTP/1.1" 201 -
+2026-11-30 10:59:00,524 [ERROR] backend_error_logger: Unhandled Server Error pada POST /api/v1/farm/lands: fail_response() got an unexpected keyword argument 'message'
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\land_routes.py", line 33, in create_land
+    validated_data = land_schema.load(raw_data)
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\marshmallow\schema.py", line 734, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\marshmallow\schema.py", line 942, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'area': ["Field 'area' harus berupa angka."], 'owner_id': ["Field 'owner_id' harus berupa angka integer."]}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\land_routes.py", line 35, in create_land
+    return fail_response(errors=err.messages, message="Validasi data lahan gagal", code=422)
+TypeError: fail_response() got an unexpected keyword argument 'message'
+2026-11-30 10:59:01,491 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 10:59:01] "POST /api/v1/farm/lands HTTP/1.1" 500 -
+2026-11-30 10:59:31,062 [ERROR] backend_error_logger: Unhandled Server Error pada POST /api/v1/farm/lands: fail_response() got an unexpected keyword argument 'message'
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\land_routes.py", line 33, in create_land
+    validated_data = land_schema.load(raw_data)
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\marshmallow\schema.py", line 734, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\marshmallow\schema.py", line 942, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'area': ["Field 'area' harus berupa angka."], 'owner_id': ["Field 'owner_id' harus berupa angka integer."]}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\land_routes.py", line 35, in create_land
+    return fail_response(errors=err.messages, message="Validasi data lahan gagal", code=422)
+TypeError: fail_response() got an unexpected keyword argument 'message'
+2026-11-30 10:59:31,169 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 10:59:31] "POST /api/v1/farm/lands HTTP/1.1" 500 -
+2026-11-30 11:00:37,524 [INFO] werkzeug: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-30 11:00:37,525 [INFO] werkzeug: Press CTRL+C to quit
+2026-11-30 11:00:37,530 [INFO] werkzeug:  * Restarting with stat
+2026-11-30 11:00:38,888 [WARNING] werkzeug:  * Debugger is active!
+2026-11-30 11:00:38,894 [INFO] werkzeug:  * Debugger PIN: 792-063-867
+2026-11-30 11:01:00,662 [ERROR] backend_error_logger: Unhandled Server Error pada POST /api/v1/farm/lands: fail_response() got an unexpected keyword argument 'message'
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\land_routes.py", line 33, in create_land
+    validated_data = land_schema.load(raw_data)
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\marshmallow\schema.py", line 734, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\marshmallow\schema.py", line 942, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'area': ["Field 'area' harus berupa angka."], 'owner_id': ["Field 'owner_id' harus berupa angka integer."]}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\land_routes.py", line 35, in create_land
+    return fail_response(errors=err.messages, message="Validasi data lahan gagal", code=422)
+TypeError: fail_response() got an unexpected keyword argument 'message'
+2026-11-30 11:01:00,724 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:01:00] "POST /api/v1/farm/lands HTTP/1.1" 500 -
+2026-11-30 11:01:26,206 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:01:26] "GET /api/v1/farm/lands HTTP/1.1" 200 -
+2026-11-30 11:01:34,397 [ERROR] backend_error_logger: Unhandled Server Error pada POST /api/v1/farm/lands: fail_response() got an unexpected keyword argument 'message'
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\land_routes.py", line 33, in create_land
+    validated_data = land_schema.load(raw_data)
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\marshmallow\schema.py", line 734, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\marshmallow\schema.py", line 942, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'area': ["Field 'area' harus berupa angka."], 'owner_id': ["Field 'owner_id' harus berupa angka integer."]}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\land_routes.py", line 35, in create_land
+    return fail_response(errors=err.messages, message="Validasi data lahan gagal", code=422)
+TypeError: fail_response() got an unexpected keyword argument 'message'
+2026-11-30 11:01:34,436 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:01:34] "POST /api/v1/farm/lands HTTP/1.1" 500 -
+2026-11-30 11:07:39,954 [INFO] werkzeug:  * Detected change in 'D:\\Tugas\\backend\\mg\\Tugas10\\app\\utils\\response_helper.py', reloading
+2026-11-30 11:07:40,821 [INFO] werkzeug:  * Restarting with stat
+2026-11-30 11:07:42,663 [WARNING] werkzeug:  * Debugger is active!
+2026-11-30 11:07:42,666 [INFO] werkzeug:  * Debugger PIN: 792-063-867
+2026-11-30 11:07:54,655 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:07:54] "POST /api/v1/farm/lands HTTP/1.1" 422 -
+2026-11-30 11:11:59,759 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:11:59] "POST /api/v1/farm/owners HTTP/1.1" 422 -
+2026-11-30 11:13:17,241 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:13:17] "POST /api/v1/farm/logs HTTP/1.1" 422 -
+2026-11-30 11:14:40,432 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:14:40] "POST /api/v1/farm/owners HTTP/1.1" 400 -
+2026-11-30 11:16:08,444 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:16:08] "GET /api/v1/farm/endpoint-ngawur HTTP/1.1" 404 -
+2026-11-30 11:18:16,739 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:18:16] "GET /api/v1/farm/advanced/simulate-error-500 HTTP/1.1" 404 -
+2026-11-30 11:30:36,005 [INFO] werkzeug:  * Detected change in 'D:\\Tugas\\backend\\mg\\Tugas10\\app\\routes\\advanced_routes.py', reloading
+2026-11-30 11:30:36,823 [INFO] werkzeug:  * Restarting with stat
+2026-11-30 11:30:39,859 [WARNING] werkzeug:  * Debugger is active!
+2026-11-30 11:30:39,870 [INFO] werkzeug:  * Debugger PIN: 792-063-867
+2026-11-30 11:31:00,756 [ERROR] backend_error_logger: Unhandled Server Error pada GET /api/v1/farm/advanced/simulate-error-500: division by zero
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\advanced_routes.py", line 82, in simulate_internal_server_error
+    _ = 100 / 0
+        ~~~~^~~
+ZeroDivisionError: division by zero
+2026-11-30 11:31:00,840 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:31:00] "GET /api/v1/farm/advanced/simulate-error-500 HTTP/1.1" 500 -
+2026-11-30 11:31:38,612 [INFO] werkzeug: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-30 11:31:38,613 [INFO] werkzeug: Press CTRL+C to quit
+2026-11-30 11:31:38,615 [INFO] werkzeug:  * Restarting with stat
+2026-11-30 11:31:39,834 [WARNING] werkzeug:  * Debugger is active!
+2026-11-30 11:31:39,837 [INFO] werkzeug:  * Debugger PIN: 792-063-867
+2026-11-30 11:31:57,215 [ERROR] backend_error_logger: Unhandled Server Error pada GET /api/v1/farm/advanced/simulate-error-500: division by zero
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\advanced_routes.py", line 82, in simulate_internal_server_error
+    _ = 100 / 0
+        ~~~~^~~
+ZeroDivisionError: division by zero
+2026-11-30 11:31:57,312 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:31:57] "GET /api/v1/farm/advanced/simulate-error-500 HTTP/1.1" 500 -
+2026-11-30 11:32:35,146 [ERROR] backend_error_logger: Unhandled Server Error pada GET /api/v1/farm/advanced/simulate-error-500: division by zero
+Traceback (most recent call last):
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\Tugas\backend\mg\Tugas10\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Tugas\backend\mg\Tugas10\app\routes\advanced_routes.py", line 82, in simulate_internal_server_error
+    _ = 100 / 0
+        ~~~~^~~
+ZeroDivisionError: division by zero
+2026-11-30 11:32:35,181 [INFO] werkzeug: 127.0.0.1 - - [30/Nov/2026 11:32:35] "GET /api/v1/farm/advanced/simulate-error-500 HTTP/1.1" 500 -
